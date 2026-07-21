@@ -1026,3 +1026,37 @@
                     <div>
                         <div class="sidebar-video-title">【教程】如何优雅地打出铁山靠</div>
                         <div class="sidebar-video-meta">鸡场
+        </div>
+    </div>
+
+    <div class="footer">
+        © 2024 kunlikunli - 本站不提供任何视频内容，所有视频均为加载中状态
+    </div>
+</div>
+
+<!-- ==================== 页面切换脚本 ==================== -->
+<script>
+    // 打开详情页
+    function openDetail(event, title, up, views, comments) {
+        event.preventDefault();
+        document.getElementById('homePage').classList.remove('active');
+        document.getElementById('detailPage').classList.add('active');
+        document.getElementById('detailTitle').textContent = title;
+        document.getElementById('detailTitleDisplay').textContent = title;
+        document.getElementById('detailUp').textContent = up;
+        document.getElementById('detailViews').textContent = views;
+        document.getElementById('detailComments').textContent = comments;
+        document.getElementById('commentCount').textContent = comments;
+        window.scrollTo(0, 0);
+    }
+
+    // 返回首页
+    function goHome() {
+        document.getElementById('homePage').classList.add('active');
+        document.getElementById('detailPage').classList.remove('active');
+        window.scrollTo(0, 0);
+    }
+</script>
+
+</body>
+</html>

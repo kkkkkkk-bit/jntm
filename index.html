@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>鸡场 - 鬼畜区</title>
+    <title>kunlikunli - 鬼畜区</title>
     <style>
         * {
             margin: 0;
@@ -131,7 +131,6 @@
             color: #fff;
             font-size: 14px;
             font-weight: bold;
-            position: relative;
         }
 
         .user-menu {
@@ -163,7 +162,6 @@
             padding: 20px;
         }
 
-        /* 分区标题 */
         .section-header {
             display: flex;
             align-items: center;
@@ -189,7 +187,6 @@
             color: #fb7299;
         }
 
-        /* 视频卡片网格 */
         .video-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -209,7 +206,6 @@
             }
         }
 
-        /* 视频卡片 */
         .video-card {
             background: #fff;
             border-radius: 8px;
@@ -232,6 +228,9 @@
             object-fit: cover;
             display: block;
             background-color: #e0e0e0;
+        }
+
+        .cover-wrapper {
             position: relative;
         }
 
@@ -288,7 +287,6 @@
             gap: 14px;
         }
 
-        /* 横幅广告位 */
         .banner {
             width: 100%;
             height: 120px;
@@ -304,7 +302,6 @@
             letter-spacing: 4px;
         }
 
-        /* 页脚 */
         .footer {
             text-align: center;
             padding: 30px;
@@ -331,14 +328,12 @@
             flex-shrink: 0;
         }
 
-        /* 视频播放器（加载中） */
         .player-wrapper {
             width: 100%;
             aspect-ratio: 16 / 9;
             background-color: #000;
             border-radius: 8px;
             overflow: hidden;
-            position: relative;
         }
 
         .player-loading {
@@ -376,7 +371,6 @@
             margin-top: 8px;
         }
 
-        /* 视频信息栏 */
         .video-detail-info {
             background: #fff;
             border-radius: 8px;
@@ -432,7 +426,6 @@
             background: #e8608a;
         }
 
-        /* UP主信息 */
         .up-info {
             display: flex;
             align-items: center;
@@ -459,7 +452,6 @@
             color: #999;
         }
 
-        /* 评论区 */
         .comment-section {
             background: #fff;
             border-radius: 8px;
@@ -530,12 +522,6 @@
             padding: 6px 14px;
             cursor: pointer;
             font-size: 12px;
-            opacity: 0.5;
-            transition: opacity 0.2s;
-        }
-
-        .comment-input:not(:placeholder-shown) ~ .comment-submit {
-            opacity: 1;
         }
 
         .comment-list {
@@ -583,7 +569,6 @@
             margin-top: 4px;
         }
 
-        /* 右侧推荐卡片 */
         .sidebar-card {
             background: #fff;
             border-radius: 8px;
@@ -631,7 +616,6 @@
             margin-top: 4px;
         }
 
-        /* 隐藏的页面切换 */
         .page {
             display: none;
         }
@@ -640,7 +624,6 @@
             display: block;
         }
 
-        /* 返回按钮 */
         .back-btn {
             display: inline-flex;
             align-items: center;
@@ -661,11 +644,10 @@
 
 <!-- ==================== 首页 ==================== -->
 <div id="homePage" class="page active">
-    <!-- 顶部导航 -->
     <nav class="top-nav">
         <div class="nav-inner">
             <a class="logo" onclick="goHome()">
-                <span class="icon"></span>鸡场
+                <span class="icon"></span>kunlikunli
             </a>
             <ul class="nav-links">
                 <li class="active">鬼畜区</li>
@@ -689,20 +671,18 @@
         </div>
     </nav>
 
-    <!-- 主内容 -->
     <div class="main-content">
-        <!-- 横幅 -->
-        <div class="banner">🐔 鸡场鬼畜区 —— 懂的都懂</div>
+        <div class="banner">🐔 kunlikunli鬼畜区 —— 懂的都懂</div>
 
-        <!-- 推荐视频 -->
+        <!-- 热门推荐 -->
         <div class="section-header">
             <span class="section-title">🔥 热门推荐</span>
             <a class="section-more">查看更多 ></a>
         </div>
         <div class="video-grid">
-            <!-- 视频卡片1 - 可点击进入详情 -->
+            <!-- 视频1 -->
             <a class="video-card" onclick="openDetail(event, '【原版】偶像练习室未公开片段', 'CAI_FAN', '12.3万', '4567')">
-                <div style="position:relative;">
+                <div class="cover-wrapper">
                     <img class="video-cover" src="video1.jpg" alt="封面1" onerror="this.style.background='linear-gradient(135deg, #ff6b9d, #c44dff)'; this.alt='封面1-占位';">
                     <span class="video-duration">04:44</span>
                 </div>
@@ -721,9 +701,9 @@
                 </div>
             </a>
 
-            <!-- 视频卡片2 -->
+            <!-- 视频2 -->
             <a class="video-card" onclick="openDetail(event, '【高燃混剪】那个男人全盛期舞台合集', '只因你太美', '8.9万', '3210')">
-                <div style="position:relative;">
+                <div class="cover-wrapper">
                     <img class="video-cover" src="video2.jpg" alt="封面2" onerror="this.style.background='linear-gradient(135deg, #4dc9f6, #a0d8ef)'; this.alt='封面2-占位';">
                     <span class="video-duration">10:22</span>
                 </div>
@@ -742,9 +722,9 @@
                 </div>
             </a>
 
-            <!-- 视频卡片3 -->
+            <!-- 视频3 -->
             <a class="video-card" onclick="openDetail(event, '【鬼畜】当你试图在考试前复习时', '纯路人', '5.6万', '1890')">
-                <div style="position:relative;">
+                <div class="cover-wrapper">
                     <img class="video-cover" src="video3.jpg" alt="封面3" onerror="this.style.background='linear-gradient(135deg, #67c23a, #b3e19d)'; this.alt='封面3-占位';">
                     <span class="video-duration">03:15</span>
                 </div>
@@ -763,9 +743,9 @@
                 </div>
             </a>
 
-            <!-- 视频卡片4 -->
+            <!-- 视频4 -->
             <a class="video-card" onclick="openDetail(event, '【互动视频】测测你对鬼畜区有多了解', '爱kun的ikun一枚呀', '15.7万', '8920')">
-                <div style="position:relative;">
+                <div class="cover-wrapper">
                     <img class="video-cover" src="video4.jpg" alt="封面4" onerror="this.style.background='linear-gradient(135deg, #f5a623, #f7d794)'; this.alt='封面4-占位';">
                     <span class="video-duration">07:30</span>
                 </div>
@@ -785,15 +765,15 @@
             </a>
         </div>
 
-        <!-- 第二行视频 -->
+        <!-- 最新投稿 -->
         <div class="section-header">
             <span class="section-title">📺 最新投稿</span>
             <a class="section-more">查看更多 ></a>
         </div>
         <div class="video-grid">
-            <!-- 视频卡片5-8 -->
+            <!-- 视频5 -->
             <a class="video-card" onclick="openDetail(event, '【教程】如何优雅地打出铁山靠', '鸡场保安大队长', '3.2万', '876')">
-                <div style="position:relative;">
+                <div class="cover-wrapper">
                     <img class="video-cover" src="video5.jpg" alt="封面5" onerror="this.style.background='linear-gradient(135deg, #9b59b6, #d2b4de)'; this.alt='封面5-占位';">
                     <span class="video-duration">06:66</span>
                 </div>
@@ -812,8 +792,9 @@
                 </div>
             </a>
 
+            <!-- 视频6 -->
             <a class="video-card" onclick="openDetail(event, '【每日一遍】防止抑郁的神级鬼畜', 'B友甲', '22.1万', '1.2万')">
-                <div style="position:relative;">
+                <div class="cover-wrapper">
                     <img class="video-cover" src="video6.jpg" alt="封面6" onerror="this.style.background='linear-gradient(135deg, #e74c3c, #f1948a)'; this.alt='封面6-占位';">
                     <span class="video-duration">08:88</span>
                 </div>
@@ -832,8 +813,9 @@
                 </div>
             </a>
 
+            <!-- 视频7 -->
             <a class="video-card" onclick="openDetail(event, '当你试图在鬼畜区找正常视频', 'B友乙', '9.8万', '3400')">
-                <div style="position:relative;">
+                <div class="cover-wrapper">
                     <img class="video-cover" src="video7.jpg" alt="封面7" onerror="this.style.background='linear-gradient(135deg, #1abc9c, #a3e4d7)'; this.alt='封面7-占位';">
                     <span class="video-duration">02:22</span>
                 </div>
@@ -852,8 +834,9 @@
                 </div>
             </a>
 
+            <!-- 视频8 -->
             <a class="video-card" onclick="openDetail(event, '【4K修复】偶像出道舞台珍贵影像', '只因你太美', '18.5万', '6700')">
-                <div style="position:relative;">
+                <div class="cover-wrapper">
                     <img class="video-cover" src="video8.jpg" alt="封面8" onerror="this.style.background='linear-gradient(135deg, #34495e, #85929e)'; this.alt='封面8-占位';">
                     <span class="video-duration">12:10</span>
                 </div>
@@ -875,7 +858,7 @@
     </div>
 
     <div class="footer">
-        © 2024 鸡场 - 本站不提供任何视频内容，所有视频均为加载中状态
+        © 2024 kunlikunli - 本站不提供任何视频内容，所有视频均为加载中状态
     </div>
 </div>
 
@@ -884,7 +867,7 @@
     <nav class="top-nav">
         <div class="nav-inner">
             <a class="logo" onclick="goHome()">
-                <span class="icon"></span>鸡场
+                <span class="icon"></span>kunlikunli
             </a>
             <ul class="nav-links">
                 <li class="active">鬼畜区</li>
@@ -907,7 +890,6 @@
     </nav>
 
     <div class="detail-container">
-        <!-- 左侧主体 -->
         <div class="detail-main">
             <a class="back-btn" onclick="goHome()">← 返回首页</a>
 
@@ -948,8 +930,6 @@
                 <div class="comment-header">
                     评论 <span class="comment-count">( <span id="commentCount">0</span> )</span>
                 </div>
-
-                <!-- 评论输入框 -->
                 <div class="comment-input-area">
                     <div class="comment-avatar"></div>
                     <div class="comment-input-wrapper">
@@ -957,8 +937,6 @@
                         <button class="comment-submit">发表</button>
                     </div>
                 </div>
-
-                <!-- 评论列表 -->
                 <ul class="comment-list" id="commentList">
                     <li class="comment-item">
                         <div class="comment-user-avatar" style="background:#ddd;"></div>
@@ -1025,18 +1003,16 @@
                     <img class="sidebar-cover" src="video5.jpg" alt="推荐" onerror="this.style.background='linear-gradient(135deg, #9b59b6, #d2b4de)';">
                     <div>
                         <div class="sidebar-video-title">【教程】如何优雅地打出铁山靠</div>
-                        <div class="sidebar-video-meta">鸡场
+                        <div class="sidebar-video-meta">鸡场保安大队长 · 3.2万播放</div>
+                    </div>
+                </a>
+            </div>
         </div>
-    </div>
-
-    <div class="footer">
-        © 2024 kunlikunli - 本站不提供任何视频内容，所有视频均为加载中状态
     </div>
 </div>
 
 <!-- ==================== 页面切换脚本 ==================== -->
 <script>
-    // 打开详情页
     function openDetail(event, title, up, views, comments) {
         event.preventDefault();
         document.getElementById('homePage').classList.remove('active');
@@ -1050,7 +1026,6 @@
         window.scrollTo(0, 0);
     }
 
-    // 返回首页
     function goHome() {
         document.getElementById('homePage').classList.add('active');
         document.getElementById('detailPage').classList.remove('active');

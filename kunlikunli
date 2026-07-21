@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>鸡场 - 鬼畜区</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f4f4f4;
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+        }
+
+        /* ========== 顶部导航栏 ========== */
+        .top-nav {
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            height: 56px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #fb7299;
+            margin-right: 30px;
+            cursor: pointer;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .logo .icon {
+            display: inline-block;
+            width: 28px;
+            height: 28px;
+            background-color: #fb7299;
+            border-radius: 6px;
+            vertical-align: middle;
+            margin-right: 6px;
+            position: relative;
+            top: -2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .nav-links li {
+            cursor: pointer;
+            white-space: nowrap;
+            padding: 6px 0;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .nav-links li:hover,
+        .nav-links li.active {
+            color: #fb7299;
+            border-bottom-color: #fb7299;
+        }
+
+        .nav-right {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background-color: #f1f2f3;
+            border-radius: 8px;
+            padding: 6px 14px;
+            border: 1px solid #e3e5e7;
+            transition: all 0.2s;
+        }
+
+        .search-box:focus-within {
+            background-color: #fff;
+            border-color: #fb7299;
+        }
+
+        .search-box input {
+            border: none;
+            background: transparent;
+            outline: none;
+            font-size: 13px;
+            width: 200px;
+            color: #333;
+        }
+
+        .search-box input::placeholder {
+            color: #999;
+        }
+
+        .search-icon {
+            color: #999;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .user-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background-color: #fb7299;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 14px;
+            font-weight: bold;
+            position: relative;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .upload-btn {
+            background-color: #fb7299;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 16px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .upload-btn:hover {
+            background-color: #e8608a;
+        }
+
+        /* ========== 主内容区 ========== */
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* 分区标题 */
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #18191c;
+        }
+
+        .section-more {
+            font-size: 13px;
+            color: #999;
+            cursor: pointer;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .section-more:hover {
+            color: #fb7299;
+        }
+
+        /* 视频卡片网格 */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 1200px) {
+            .video-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .video-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* 视频卡片 */
+        .video-card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .video-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        }
+
+        .video-cover {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            display: block;
+            background-color: #e0e0e0;
+            position: relative;
+        }
+
+        .video-duration {
+            position: absolute;
+            bottom: 6px;
+            right: 6px;
+            background: rgba(0,0,0,0.7);
+            color: #fff;
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .video-info {
+            padding: 10px 12px 12px;
+        }
+
+        .video-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: #18191c;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 6px;
+        }
+
+        .video-meta {
+            font-size: 12px;
+            color: #9499a0;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .video-up {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .video-up-avatar {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background-color: #ccc;
+        }
+
+        .video-stats {
+            display: flex;
+            gap: 14px;
+        }
+
+        /* 横幅广告位 */
+        .banner {
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(135deg, #ff6b9d, #fb7299);
+            border-radius: 10px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 4px;
+        }
+
+        /* 页脚 */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #999;
+            font-size: 12px;
+        }
+
+        /* ========== 详情页样式 ========== */
+        .detail-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .detail-main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .detail-sidebar {
+            width: 340px;
+            flex-shrink: 0;
+        }
+
+        /* 视频播放器（加载中） */
+        .player-wrapper {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background-color: #000;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .player-loading {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+        }
+
+        .loading-spinner {
+            width: 48px;
+            height: 48px;
+            border: 4px solid #333;
+            border-top: 4px solid #fb7299;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 16px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            font-size: 14px;
+            color: #999;
+        }
+
+        .loading-subtext {
+            font-size: 12px;
+            color: #666;
+            margin-top: 8px;
+        }
+
+        /* 视频信息栏 */
+        .video-detail-info {
+            background: #fff;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 16px;
+        }
+
+        .detail-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #18191c;
+            margin-bottom: 10px;
+        }
+
+        .detail-stats {
+            display: flex;
+            gap: 20px;
+            font-size: 13px;
+            color: #9499a0;
+            margin-bottom: 12px;
+        }
+
+        .detail-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .action-btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: 1px solid #e3e5e7;
+            background: #fff;
+            cursor: pointer;
+            font-size: 13px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .action-btn:hover {
+            background: #f6f7f8;
+        }
+
+        .action-btn.primary {
+            background: #fb7299;
+            color: #fff;
+            border-color: #fb7299;
+        }
+
+        .action-btn.primary:hover {
+            background: #e8608a;
+        }
+
+        /* UP主信息 */
+        .up-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .up-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #fb7299;
+        }
+
+        .up-name {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .up-subs {
+            font-size: 12px;
+            color: #999;
+        }
+
+        /* 评论区 */
+        .comment-section {
+            background: #fff;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 16px;
+        }
+
+        .comment-header {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .comment-count {
+            font-weight: normal;
+            color: #999;
+            font-size: 13px;
+        }
+
+        .comment-input-area {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .comment-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #fb7299;
+            flex-shrink: 0;
+        }
+
+        .comment-input-wrapper {
+            flex: 1;
+            position: relative;
+        }
+
+        .comment-input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #e3e5e7;
+            border-radius: 6px;
+            font-size: 13px;
+            resize: none;
+            outline: none;
+            background: #f6f7f8;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .comment-input:focus {
+            background: #fff;
+            border-color: #fb7299;
+        }
+
+        .comment-submit {
+            position: absolute;
+            right: 8px;
+            bottom: 8px;
+            background: #fb7299;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            padding: 6px 14px;
+            cursor: pointer;
+            font-size: 12px;
+            opacity: 0.5;
+            transition: opacity 0.2s;
+        }
+
+        .comment-input:not(:placeholder-shown) ~ .comment-submit {
+            opacity: 1;
+        }
+
+        .comment-list {
+            list-style: none;
+        }
+
+        .comment-item {
+            display: flex;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+
+        .comment-item:last-child {
+            border-bottom: none;
+        }
+
+        .comment-user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: #ddd;
+            flex-shrink: 0;
+        }
+
+        .comment-body {
+            flex: 1;
+        }
+
+        .comment-user-name {
+            font-size: 12px;
+            color: #fb7299;
+            margin-bottom: 4px;
+        }
+
+        .comment-text {
+            font-size: 13px;
+            color: #18191c;
+            line-height: 1.6;
+        }
+
+        .comment-time {
+            font-size: 11px;
+            color: #999;
+            margin-top: 4px;
+        }
+
+        /* 右侧推荐卡片 */
+        .sidebar-card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 14px;
+            margin-bottom: 12px;
+        }
+
+        .sidebar-title {
+            font-size: 15px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .sidebar-video-item {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .sidebar-cover {
+            width: 120px;
+            height: 68px;
+            border-radius: 6px;
+            background-color: #e0e0e0;
+            flex-shrink: 0;
+            object-fit: cover;
+        }
+
+        .sidebar-video-title {
+            font-size: 12px;
+            color: #18191c;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .sidebar-video-meta {
+            font-size: 11px;
+            color: #999;
+            margin-top: 4px;
+        }
+
+        /* 隐藏的页面切换 */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* 返回按钮 */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #333;
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 16px;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            color: #fb7299;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ==================== 首页 ==================== -->
+<div id="homePage" class="page active">
+    <!-- 顶部导航 -->
+    <nav class="top-nav">
+        <div class="nav-inner">
+            <a class="logo" onclick="goHome()">
+                <span class="icon"></span>鸡场
+            </a>
+            <ul class="nav-links">
+                <li class="active">鬼畜区</li>
+                <li>舞蹈区</li>
+                <li>音乐区</li>
+                <li>游戏区</li>
+                <li>知识区</li>
+                <li>生活区</li>
+            </ul>
+            <div class="nav-right">
+                <div class="search-box">
+                    <input type="text" placeholder="搜索鬼畜素材...">
+                    <span class="search-icon">🔍</span>
+                </div>
+                <button class="upload-btn">投稿</button>
+                <div class="user-menu">
+                    <div class="user-avatar">K</div>
+                    <span style="font-size:13px;color:#333;">小k</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容 -->
+    <div class="main-content">
+        <!-- 横幅 -->
+        <div class="banner">🐔 鸡场鬼畜区 —— 懂的都懂</div>
+
+        <!-- 推荐视频 -->
+        <div class="section-header">
+            <span class="section-title">🔥 热门推荐</span>
+            <a class="section-more">查看更多 ></a>
+        </div>
+        <div class="video-grid">
+            <!-- 视频卡片1 - 可点击进入详情 -->
+            <a class="video-card" onclick="openDetail(event, '【原版】偶像练习室未公开片段', 'CAI_FAN', '12.3万', '4567')">
+                <div style="position:relative;">
+                    <img class="video-cover" src="video1.jpg" alt="封面1" onerror="this.style.background='linear-gradient(135deg, #ff6b9d, #c44dff)'; this.alt='封面1-占位';">
+                    <span class="video-duration">04:44</span>
+                </div>
+                <div class="video-info">
+                    <div class="video-title">【原版】偶像练习室未公开片段</div>
+                    <div class="video-meta">
+                        <div class="video-up">
+                            <div class="video-up-avatar" style="background:#fb7299;"></div>
+                            <span>CAI_FAN</span>
+                        </div>
+                        <div class="video-stats">
+                            <span>▶ 12.3万</span>
+                            <span>💬 4567</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 视频卡片2 -->
+            <a class="video-card" onclick="openDetail(event, '【高燃混剪】那个男人全盛期舞台合集', '只因你太美', '8.9万', '3210')">
+                <div style="position:relative;">
+                    <img class="video-cover" src="video2.jpg" alt="封面2" onerror="this.style.background='linear-gradient(135deg, #4dc9f6, #a0d8ef)'; this.alt='封面2-占位';">
+                    <span class="video-duration">10:22</span>
+                </div>
+                <div class="video-info">
+                    <div class="video-title">【高燃混剪】那个男人全盛期舞台合集</div>
+                    <div class="video-meta">
+                        <div class="video-up">
+                            <div class="video-up-avatar" style="background:#4dc9f6;"></div>
+                            <span>只因你太美</span>
+                        </div>
+                        <div class="video-stats">
+                            <span>▶ 8.9万</span>
+                            <span>💬 3210</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 视频卡片3 -->
+            <a class="video-card" onclick="openDetail(event, '【鬼畜】当你试图在考试前复习时', '纯路人', '5.6万', '1890')">
+                <div style="position:relative;">
+                    <img class="video-cover" src="video3.jpg" alt="封面3" onerror="this.style.background='linear-gradient(135deg, #67c23a, #b3e19d)'; this.alt='封面3-占位';">
+                    <span class="video-duration">03:15</span>
+                </div>
+                <div class="video-info">
+                    <div class="video-title">【鬼畜】当你试图在考试前复习时</div>
+                    <div class="video-meta">
+                        <div class="video-up">
+                            <div class="video-up-avatar" style="background:#67c23a;"></div>
+                            <span>纯路人</span>
+                        </div>
+                        <div class="video-stats">
+                            <span>▶ 5.6万</span>
+                            <span>💬 1890</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 视频卡片4 -->
+            <a class="video-card" onclick="openDetail(event, '【互动视频】测测你对鬼畜区有多了解', '爱kun的ikun一枚呀', '15.7万', '8920')">
+                <div style="position:relative;">
+                    <img class="video-cover" src="video4.jpg" alt="封面4" onerror="this.style.background='linear-gradient(135deg, #f5a623, #f7d794)'; this.alt='封面4-占位';">
+                    <span class="video-duration">07:30</span>
+                </div>
+                <div class="video-info">
+                    <div class="video-title">【互动视频】测测你对鬼畜区有多了解</div>
+                    <div class="video-meta">
+                        <div class="video-up">
+                            <div class="video-up-avatar" style="background:#f5a623;"></div>
+                            <span>爱kun的ikun一枚呀</span>
+                        </div>
+                        <div class="video-stats">
+                            <span>▶ 15.7万</span>
+                            <span>💬 8920</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- 第二行视频 -->
+        <div class="section-header">
+            <span class="section-title">📺 最新投稿</span>
+            <a class="section-more">查看更多 ></a>
+        </div>
+        <div class="video-grid">
+            <!-- 视频卡片5-8 -->
+            <a class="video-card" onclick="openDetail(event, '【教程】如何优雅地打出铁山靠', '鸡场保安大队长', '3.2万', '876')">
+                <div style="position:relative;">
+                    <img class="video-cover" src="video5.jpg" alt="封面5" onerror="this.style.background='linear-gradient(135deg, #9b59b6, #d2b4de)'; this.alt='封面5-占位';">
+                    <span class="video-duration">06:66</span>
+                </div>
+                <div class="video-info">
+                    <div class="video-title">【教程】如何优雅地打出铁山靠</div>
+                    <div class="video-meta">
+                        <div class="video-up">
+                            <div class="video-up-avatar" style="background:#9b59b6;"></div>
+                            <span>鸡场保安大队长</span>
+                        </div>
+                        <div class="video-stats">
+                            <span>▶ 3.2万</span>
+                            <span>💬 876</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <a class="video-card" onclick="openDetail(event, '【每日一遍】防止抑郁的神级鬼畜', 'B友甲', '22.1万', '1.2万')">
+                <div style="position:relative;">
+                    <img class="video-cover" src="video6.jpg" alt="封面6" onerror="this.style.background='linear-gradient(135deg, #e74c3c, #f1948a)'; this.alt='封面6-占位';">
+                    <span class="video-duration">08:88</span>
+                </div>
+                <div class="video-info">
+                    <div class="video-title">【每日一遍】防止抑郁的神级鬼畜</div>
+                    <div class="video-meta">
+                        <div class="video-up">
+                            <div class="video-up-avatar" style="background:#e74c3c;"></div>
+                            <span>B友甲</span>
+                        </div>
+                        <div class="video-stats">
+                            <span>▶ 22.1万</span>
+                            <span>💬 1.2万</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <a class="video-card" onclick="openDetail(event, '当你试图在鬼畜区找正常视频', 'B友乙', '9.8万', '3400')">
+                <div style="position:relative;">
+                    <img class="video-cover" src="video7.jpg" alt="封面7" onerror="this.style.background='linear-gradient(135deg, #1abc9c, #a3e4d7)'; this.alt='封面7-占位';">
+                    <span class="video-duration">02:22</span>
+                </div>
+                <div class="video-info">
+                    <div class="video-title">当你试图在鬼畜区找正常视频</div>
+                    <div class="video-meta">
+                        <div class="video-up">
+                            <div class="video-up-avatar" style="background:#1abc9c;"></div>
+                            <span>B友乙</span>
+                        </div>
+                        <div class="video-stats">
+                            <span>▶ 9.8万</span>
+                            <span>💬 3400</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <a class="video-card" onclick="openDetail(event, '【4K修复】偶像出道舞台珍贵影像', '只因你太美', '18.5万', '6700')">
+                <div style="position:relative;">
+                    <img class="video-cover" src="video8.jpg" alt="封面8" onerror="this.style.background='linear-gradient(135deg, #34495e, #85929e)'; this.alt='封面8-占位';">
+                    <span class="video-duration">12:10</span>
+                </div>
+                <div class="video-info">
+                    <div class="video-title">【4K修复】偶像出道舞台珍贵影像</div>
+                    <div class="video-meta">
+                        <div class="video-up">
+                            <div class="video-up-avatar" style="background:#4dc9f6;"></div>
+                            <span>只因你太美</span>
+                        </div>
+                        <div class="video-stats">
+                            <span>▶ 18.5万</span>
+                            <span>💬 6700</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <div class="footer">
+        © 2024 鸡场 - 本站不提供任何视频内容，所有视频均为加载中状态
+    </div>
+</div>
+
+<!-- ==================== 详情页 ==================== -->
+<div id="detailPage" class="page">
+    <nav class="top-nav">
+        <div class="nav-inner">
+            <a class="logo" onclick="goHome()">
+                <span class="icon"></span>鸡场
+            </a>
+            <ul class="nav-links">
+                <li class="active">鬼畜区</li>
+                <li>舞蹈区</li>
+                <li>音乐区</li>
+                <li>游戏区</li>
+                <li>知识区</li>
+            </ul>
+            <div class="nav-right">
+                <div class="search-box">
+                    <input type="text" placeholder="搜索鬼畜素材...">
+                    <span class="search-icon">🔍</span>
+                </div>
+                <div class="user-menu">
+                    <div class="user-avatar">K</div>
+                    <span style="font-size:13px;color:#333;">小k</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="detail-container">
+        <!-- 左侧主体 -->
+        <div class="detail-main">
+            <a class="back-btn" onclick="goHome()">← 返回首页</a>
+
+            <!-- 播放器 - 永远加载中 -->
+            <div class="player-wrapper">
+                <div class="player-loading">
+                    <div class="loading-spinner"></div>
+                    <div class="loading-text" id="detailTitleDisplay">视频加载中...</div>
+                    <div class="loading-subtext">请稍候，正在为您连接服务器</div>
+                </div>
+            </div>
+
+            <!-- 视频信息 -->
+            <div class="video-detail-info">
+                <div class="detail-title" id="detailTitle">视频标题</div>
+                <div class="detail-stats">
+                    <span>▶ <span id="detailViews">0</span></span>
+                    <span>💬 <span id="detailComments">0</span></span>
+                    <span>🕐 发布于 2024年</span>
+                </div>
+                <div class="detail-actions">
+                    <button class="action-btn primary">👍 点赞</button>
+                    <button class="action-btn">💰 投币</button>
+                    <button class="action-btn">⭐ 收藏</button>
+                    <button class="action-btn">↗ 分享</button>
+                </div>
+                <div class="up-info">
+                    <div class="up-avatar"></div>
+                    <div>
+                        <div class="up-name" id="detailUp">UP主名称</div>
+                        <div class="up-subs">粉丝：未知</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 评论区 -->
+            <div class="comment-section">
+                <div class="comment-header">
+                    评论 <span class="comment-count">( <span id="commentCount">0</span> )</span>
+                </div>
+
+                <!-- 评论输入框 -->
+                <div class="comment-input-area">
+                    <div class="comment-avatar"></div>
+                    <div class="comment-input-wrapper">
+                        <textarea class="comment-input" placeholder="发一条友善的评论吧..." rows="2"></textarea>
+                        <button class="comment-submit">发表</button>
+                    </div>
+                </div>
+
+                <!-- 评论列表 -->
+                <ul class="comment-list" id="commentList">
+                    <li class="comment-item">
+                        <div class="comment-user-avatar" style="background:#ddd;"></div>
+                        <div class="comment-body">
+                            <div class="comment-user-name">user_001</div>
+                            <div class="comment-text">为什么加载不出来？有人能看吗？</div>
+                            <div class="comment-time">3小时前</div>
+                        </div>
+                    </li>
+                    <li class="comment-item">
+                        <div class="comment-user-avatar" style="background:#e0e0e0;"></div>
+                        <div class="comment-body">
+                            <div class="comment-user-name">纯路人</div>
+                            <div class="comment-text">刷了几十遍了，从来没加载成功过。但评论区倒是挺热闹的。</div>
+                            <div class="comment-time">5小时前</div>
+                        </div>
+                    </li>
+                    <li class="comment-item">
+                        <div class="comment-user-avatar" style="background:#f0f0f0;"></div>
+                        <div class="comment-body">
+                            <div class="comment-user-name">只因你太美</div>
+                            <div class="comment-text">懂的都懂，不懂的说了也不懂。别问了，享受就完事了。</div>
+                            <div class="comment-time">8小时前</div>
+                        </div>
+                    </li>
+                    <li class="comment-item">
+                        <div class="comment-user-avatar" style="background:#ccc;"></div>
+                        <div class="comment-body">
+                            <div class="comment-user-name">爱kun的ikun一枚呀</div>
+                            <div class="comment-text">虽然看不了，但封面已经足够我截图做壁纸了！偶像好帅！</div>
+                            <div class="comment-time">12小时前</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 右侧推荐 -->
+        <div class="detail-sidebar">
+            <div class="sidebar-card">
+                <div class="sidebar-title">相关推荐</div>
+                <a class="sidebar-video-item" onclick="openDetail(event, '【高燃混剪】那个男人全盛期舞台合集', '只因你太美', '8.9万', '3210')">
+                    <img class="sidebar-cover" src="video2.jpg" alt="推荐" onerror="this.style.background='linear-gradient(135deg, #4dc9f6, #a0d8ef)';">
+                    <div>
+                        <div class="sidebar-video-title">【高燃混剪】那个男人全盛期舞台合集</div>
+                        <div class="sidebar-video-meta">只因你太美 · 8.9万播放</div>
+                    </div>
+                </a>
+                <a class="sidebar-video-item" onclick="openDetail(event, '【鬼畜】当你试图在考试前复习时', '纯路人', '5.6万', '1890')">
+                    <img class="sidebar-cover" src="video3.jpg" alt="推荐" onerror="this.style.background='linear-gradient(135deg, #67c23a, #b3e19d)';">
+                    <div>
+                        <div class="sidebar-video-title">【鬼畜】当你试图在考试前复习时</div>
+                        <div class="sidebar-video-meta">纯路人 · 5.6万播放</div>
+                    </div>
+                </a>
+                <a class="sidebar-video-item" onclick="openDetail(event, '【互动视频】测测你对鬼畜区有多了解', '爱kun的ikun一枚呀', '15.7万', '8920')">
+                    <img class="sidebar-cover" src="video4.jpg" alt="推荐" onerror="this.style.background='linear-gradient(135deg, #f5a623, #f7d794)';">
+                    <div>
+                        <div class="sidebar-video-title">【互动视频】测测你对鬼畜区有多了解</div>
+                        <div class="sidebar-video-meta">爱kun的ikun一枚呀 · 15.7万播放</div>
+                    </div>
+                </a>
+                <a class="sidebar-video-item" onclick="openDetail(event, '【教程】如何优雅地打出铁山靠', '鸡场保安大队长', '3.2万', '876')">
+                    <img class="sidebar-cover" src="video5.jpg" alt="推荐" onerror="this.style.background='linear-gradient(135deg, #9b59b6, #d2b4de)';">
+                    <div>
+                        <div class="sidebar-video-title">【教程】如何优雅地打出铁山靠</div>
+                        <div class="sidebar-video-meta">鸡场
